@@ -164,6 +164,12 @@ h2.group { font: 500 12px var(--mono); color: var(--c); margin-bottom: 8px; }
 .toc a { color: var(--text-dim); }
 .toc a:hover { color: var(--c, var(--accent)); }
 
+/* screenshots */
+figure.shot { margin: 18px 0 0; max-width: 980px; background: var(--panel); border: 1px solid var(--line); padding: 8px; }
+figure.shot img { display: block; width: 100%; height: auto; }
+figure.shot figcaption { margin-top: 6px; font-size: 13px; color: var(--text-faint); }
+figure.shot.narrow { max-width: 480px; }
+
 /* group colours for the SweetFX effect list */
 .aa      { --c: #4fa3ff; }
 .sharpen { --c: #5eead4; }
