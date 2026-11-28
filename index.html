@@ -1,4 +1,174 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="The SweetFX shader suite by CeeJay: effects, history and how to use it with ReShade."><title>SweetFX · CeeJay.dk</title><link rel="stylesheet" href="site.css"><script src="nav.js" defer></script></head><body class=""><a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="/" aria-label="CeeJay.dk home">CeeJay<span>.dk</span></a><nav aria-label="Main navigation"><details class="project-menu"><summary>Projects <span aria-hidden="true">⌄</span></summary><div class="menu-panel"><p class="eyebrow">EXPLORE THE PROJECTS</p><div class="menu-grid"><a class="menu-link cyan" href="/MonitorMage/" aria-label="MonitorMage — Windows display controls"><b>MonitorMage</b><small>Windows display controls</small></a><a class="menu-link green" href="https://ceejay.dk/CalibrateColor/" aria-label="CalibrateColor — Adjust your monitor or TV"><b>CalibrateColor</b><small>Adjust your monitor or TV</small></a><a class="menu-link pink" href="https://ceejay.dk/ShaderBridge/" aria-label="ShaderBridge — Move shaders between formats"><b>ShaderBridge</b><small>Move shaders between formats</small></a><a class="menu-link amber" href="/SweetFX/" aria-label="SweetFX — The shader suite"><b>SweetFX</b><small>The shader suite</small></a><a class="menu-link purple" href="/reshade/" aria-label="ReShade — My involvement & notes"><b>ReShade</b><small>My involvement & notes</small></a><a class="menu-link blue" href="/Ascii-art/" aria-label="ASCII art — Pictures made of characters"><b>ASCII art</b><small>Pictures made of characters</small></a><a class="menu-link green" href="https://ceejay.dk/sopt/" aria-label="SweetOpt — Verified shader optimization"><b>SweetOpt</b><small>Verified shader optimization</small></a><a class="menu-link cyan" href="https://ceejay.dk/sopt/gpu-blueprint/" aria-label="GPU Blueprint — Measure shader costs"><b>GPU Blueprint</b><small>Measure shader costs</small></a><a class="menu-link pink" href="https://github.com/CeeJayDK/ReShade-Testing-Initiative" aria-label="ReShade Testing Initiative — Editor tools for ReShade FX"><b>ReShade Testing Initiative</b><small>Editor tools for ReShade FX</small></a></div><a class="menu-github" href="https://github.com/CeeJayDK">All repositories on GitHub →</a></div></details><a class="github" href="https://github.com/CeeJayDK">GitHub →</a></nav></header><main id="main"><section class="text-hero amber"><p class="eyebrow">SWEETFX / SHADER SUITE</p><h1>A little sweeter.<br>A lot more <span>your own.</span></h1><p class="lead">Tune the image with color grading, antialiasing, sharpening and stylistic effects. SweetFX is my shader suite—and it still lives inside ReShade.</p><div class="actions"><a class="button amber-button" href="https://reshade.me/">Get ReShade →</a><a href="https://github.com/CeeJayDK/SweetFX">Browse the shaders →</a></div><p class="fine">In the official ReShade installer, select the SweetFX effect package.</p></section>
-<section class="feature-grid"><article><span class="eyebrow">COLOR</span><h2>Change the mood.</h2><p>Curves, Levels, Vibrance, LiftGammaGain, Tonemap, Technicolor and DPX give you different ways to shape the image.</p></article><article><span class="eyebrow">DETAIL</span><h2>Choose your edges.</h2><p>SMAA and FXAA reduce jagged edges. LumaSharpen and the maintained ReShade port of AMD FidelityFX CAS add sharpening options.</p></article><article><span class="eyebrow">STYLE</span><h2>Go somewhere else.</h2><p>Try Monochrome, Sepia, Advanced CRT, Cartoon, Nostalgia or a vignette. Use as much—or as little—as you like.</p></article></section>
-<section class="split-section"><div><p class="eyebrow">SWEETFX & RESHADE</p><h2>It never disappeared.</h2><p>SweetFX 1.x used InjectSMAA. SweetFX was then part of ReShade from its earliest days, including crosire’s EFX work. Later, shader packages moved into repositories maintained by their authors.</p><p>ReShade is the runtime that loads and runs the effects. SweetFX is one of the effect packages you can use with it.</p><a class="text-link" href="/reshade/">More about my involvement with ReShade →</a></div><div class="note"><h2>Already have an old preset?</h2><p>SweetFX 1.x presets are not directly compatible with current ReShade. Use the old file as a reference and transfer the enabled effects and settings by hand.</p><p>The effect named <strong>HDR</strong> produces an HDR-like tonemapped look. It does not turn an SDR game into actual HDR output.</p></div></section>
-<section class="prose"><p class="eyebrow">CREDITS & CONTRIBUTIONS</p><h2>A suite with many contributors.</h2><p>I created SweetFX and effects including LumaSharpen, Curves, Vibrance and Levels. The suite also includes other people’s work and ports: SMAA by Jorge Jimenez and collaborators, FXAA by Timothy Lottes, CAS by AMD, and more. The repository README records the fuller credits.</p><p>DisplayDepth and Splitscreen are also my work, but are distributed as utilities in ReShade’s standard shader package.</p><a href="https://github.com/CeeJayDK/SweetFX#readme">Full documentation & credits →</a></section></main><footer><span>Christian “CeeJay” Jensen</span><span>Shaders, tools & a little character.</span><a href="https://github.com/CeeJayDK">GitHub →</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SweetFX, my shader suite for ReShade: every effect and what it does.">
+<title>SweetFX · CeeJay.dk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="nav.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+	<div class="wrap">
+		<a class="logo" href="/"><span class="dot"></span>CeeJay.dk</a>
+		<nav class="bar" aria-label="Main">
+			<ul>
+				<li class="has-menu reshade">
+					<button class="bar-item" aria-expanded="false" aria-controls="menu-reshade">reshade <span class="caret" aria-hidden="true"></span></button>
+					<div class="menu" id="menu-reshade">
+						<ul class="tiles">
+							<li><a class="tile" href="/SweetFX/" aria-current="page"><b>SweetFX</b><small>My shader suite</small></a></li>
+							<li><a class="tile" href="/reshade/"><b>ReShade</b><small>My part in it, and how SweetFX fits in</small></a></li>
+							<li><a class="tile" href="https://github.com/CeeJayDK/ReShade-Testing-Initiative"><b>ReShade Testing Initiative</b><small>Editor tools for ReShade FX</small></a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="has-menu tools">
+					<button class="bar-item" aria-expanded="false" aria-controls="menu-tools">shader tools <span class="caret" aria-hidden="true"></span></button>
+					<div class="menu" id="menu-tools">
+						<ul class="tiles">
+							<li><a class="tile" href="/ShaderBridge/"><b>ShaderBridge</b><small>Port shaders between formats</small></a></li>
+							<li><a class="tile" href="/sopt/"><b>SweetOpt</b><small>Verified shader optimization</small></a></li>
+							<li><a class="tile" href="/sopt/gpu-blueprint/"><b>GPU Blueprint</b><small>Measure shader costs</small></a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="has-menu display">
+					<button class="bar-item" aria-expanded="false" aria-controls="menu-display">display <span class="caret" aria-hidden="true"></span></button>
+					<div class="menu" id="menu-display">
+						<ul class="tiles">
+							<li><a class="tile" href="/MonitorMage/"><b>MonitorMage</b><small>Windows display controls</small></a></li>
+							<li><a class="tile" href="/CalibrateColor/"><b>CalibrateColor</b><small>Set up your monitor or TV</small></a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="ascii"><a class="bar-item" href="/Ascii-art/">ascii art</a></li>
+				<li><a class="bar-item" href="https://github.com/CeeJayDK">github</a></li>
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<main id="main" class="wrap">
+	<section class="hero">
+		<h1>SweetFX</h1>
+		<p class="lead">My shader suite for ReShade: effects for improving and tweaking the image in pretty much any game.</p>
+		<nav class="toc" aria-label="On this page">
+			<a href="#get">Getting it</a>
+			<a class="aa" href="#aa">Antialiasing</a>
+			<a class="sharpen" href="#sharpen">Sharpening</a>
+			<a class="color" href="#color">Color and contrast</a>
+			<a class="style" href="#style">Looks</a>
+			<a class="utility" href="#utility">Utilities</a>
+			<a href="#presets">Presets</a>
+			<a href="#credits">Credits</a>
+		</nav>
+	</section>
+
+	<div class="text">
+		<h2 id="get">Getting it</h2>
+		<p>The easy way: when you install <a href="https://reshade.me/">ReShade</a> to a game, pick SweetFX in the list of effect packages, and the installer downloads it for you.</p>
+		<p>Or download it from <a href="https://github.com/CeeJayDK/SweetFX/archive/master.zip">GitHub</a> and unzip it into the <code>reshade-shaders</code> folder that ReShade made in the game’s folder.</p>
+		<p>Then turn on the effects you want on the Home tab in ReShade. Their settings show up at the bottom of that tab.</p>
+	</div>
+
+	<h2 class="section-head" id="aa">Antialiasing</h2>
+	<p class="note">Smooths jagged edges.</p>
+	<div class="tiles grid-tiles aa">
+		<div class="tile"><b>SMAA</b><small>Antialiasing with SMAA. Finds edges by brightness, by color or by depth, and smooths them.</small><span class="by">SMAA by Jorge Jimenez and others</span></div>
+		<div class="tile"><b>FXAA</b><small>Antialiasing with FXAA. Faster than SMAA, but it softens the image a little more.</small><span class="by">FXAA by Timothy Lottes</span></div>
+	</div>
+
+	<h2 class="section-head" id="sharpen">Sharpening</h2>
+	<p class="note">Makes details easier to see.</p>
+	<div class="tiles grid-tiles sharpen">
+		<div class="tile"><b>LumaSharpen</b><small>My sharpening effect. It sharpens only the brightness, not the colors, and has a limit on how much each pixel gets, which keeps bright halos away from edges. You can make it show where it sharpens.</small></div>
+		<div class="tile"><b>ContrastAdaptiveSharpen</b><small>AMD’s FidelityFX CAS. It sharpens less where there is already a lot of contrast. It’s popular, so I took over maintaining this ReShade port of it.</small><span class="by">CAS by AMD</span></div>
+	</div>
+
+	<h2 class="section-head" id="color">Color and contrast</h2>
+	<p class="note">Change the colors and the contrast.</p>
+	<div class="tiles grid-tiles color">
+		<div class="tile"><b>Curves</b><small>Adds contrast with an S-curve without clipping anything. Works on brightness, color or both, with eleven different curve shapes to choose from.</small></div>
+		<div class="tile"><b>Levels</b><small>Sets a new black point and white point. A fast, easy way to add contrast, but everything outside the two points gets clipped. It can highlight the clipped pixels for you. Curves does the same more gently.</small></div>
+		<div class="tile"><b>LiftGammaGain</b><small>Adjusts the brightness and color of the shadows (lift), midtones (gamma) and highlights (gain). Usually does a better job than Tonemap.</small><span class="by">by 3an and me</span></div>
+		<div class="tile"><b>Tonemap</b><small>Gamma, exposure, saturation, bleach and defog (removing a color tint) in one effect. Can clip.</small></div>
+		<div class="tile"><b>Vibrance</b><small>Saturates the pixels depending on how saturated they already are, or desaturates them with negative values. A per-channel balance lets you boost some colors more than others, which helps if you’re colorblind.</small></div>
+		<div class="tile"><b>ColorMatrix</b><small>Makes new red, green and blue values from mixes of the old ones.</small></div>
+		<div class="tile"><b>HDR</b><small>Not real HDR. It mimics the look of a tonemapped HDR image. Fairly heavy for what it does.</small></div>
+		<div class="tile"><b>DPX</b><small>Makes the image look like film that was converted to Cineon DPX. Can give a “sunny” look.</small><span class="by">by Loadus</span></div>
+		<div class="tile"><b>Technicolor</b><small>Makes the image look like it was processed with three-strip Technicolor.</small></div>
+		<div class="tile"><b>Technicolor2</b><small>Another Technicolor look, with darker and more intense colors.</small><span class="by">by Prod80, optimized by me</span></div>
+		<div class="tile"><b>Monochrome</b><small>Black and white. Choose how the colors turn into grey: like a monitor, equal weights, your own mix, or one of 16 black-and-white films from Agfa, Ilford and Kodak.</small></div>
+		<div class="tile"><b>Tint</b><small>Tints the image with a color. Sepia by default, but you can pick any color. (The file is Sepia.fx.)</small></div>
+	</div>
+
+	<h2 class="section-head" id="style">Looks</h2>
+	<p class="note">Make the game look like something else.</p>
+	<div class="tiles grid-tiles style">
+		<div class="tile"><b>AdvancedCRT</b><small>Mimics an old arcade CRT screen.</small><span class="by">by cgwg, Themaister and DOLLS, ported to SweetFX by Boulotaur2024</span></div>
+		<div class="tile"><b>Cartoon</b><small>Draws outlines along the edges, so the image looks more like a cartoon.</small><span class="by">based on the Auto Toon shader from the Dolphin emulator</span></div>
+		<div class="tile"><b>Nostalgia</b><small>Reduces the colors to the palette of an old computer: C64, EGA, IBM PC, ZX Spectrum, Apple II, VIC-20, MSX, Thomson MO5, NTSC or your own palette, with optional dithering.</small></div>
+		<div class="tile"><b>ASCII</b><small>Turns the image into text characters, using a little bitmap font. 17 shades of grey, and dithering makes many more. You choose the font size and colors.</small></div>
+		<div class="tile"><b>CA</b><small>Chromatic aberration. Shifts the red and blue apart, like a cheap lens or a cheap camera sensor.</small></div>
+		<div class="tile"><b>FilmGrain</b><small>Adds film grain. Brighter pixels can get less grain than dark ones.</small></div>
+		<div class="tile"><b>Vignette</b><small>Darkens the edges, like a camera lens does. Several shapes, and you set the size, ratio and center.</small></div>
+	</div>
+
+	<h2 class="section-head" id="utility">Utilities</h2>
+	<p class="note">Tools rather than looks.</p>
+	<div class="tiles grid-tiles utility">
+		<div class="tile"><b>Border</b><small>Puts a border around the edge of the screen. Hides the bright edge that some forced antialiasing modes cause, or makes your own letterbox. Any size and color.</small><span class="by">by Oomek, rewritten by me</span></div>
+		<div class="tile"><b>Layer</b><small>Puts an image (Layer.png) on top of the game. For overlays like your own vignette, a logo or a help screen.</small><span class="by">moving and scaling by seri14 and Marot Satil</span></div>
+		<div class="tile"><b>Before / After</b><small>Splitscreen: shows the image before and after the effects between them, split vertically, horizontally, at an angle or diagonally. Put Before above your effects and After below them. (The file is Splitscreen.fx.)</small></div>
+		<div class="tile"><b>Capture / Restore / Compare</b><small>Shows the difference between two effects. Turn on Capture, effect A, Restore, effect B and Compare, in that order. (The file is Compare.fx.)</small></div>
+		<div class="tile"><b>Template</b><small>An empty effect to start writing your own from.</small></div>
+	</div>
+
+	<div class="text">
+		<h2 id="presets">Presets</h2>
+		<p>A preset is a file with settings for the effects. People make their favorite look for a game and share it. There are lots of them in the <a href="http://sfx.thelazy.net/games/">SweetFX Settings Database</a>, made and run by Terrasque.</p>
+		<p>Presets for an old ReShade version, or for SweetFX 1.x, won’t load directly, but you can copy them over by hand:</p>
+		<ol>
+			<li>Open the preset and look at the top section. The effects with their <code>USE_</code> define set to 1 are the ones it uses.</li>
+			<li>Turn on the same effects in ReShade.</li>
+			<li>Find their settings in the preset and give the same settings in ReShade the same values.</li>
+		</ol>
+		<p>Most settings still have their old names. I try not to change them, so old presets keep working as well as possible.</p>
+
+		<h2>Problems or ideas?</h2>
+		<p>Problems with ReShade itself go on the <a href="https://reshade.me/forum">ReShade forum</a>. Suggestions and ideas for the SweetFX effects: I’m often on the <a href="https://discordapp.com/invite/GEb23bD">ReShade Discord</a>, and there is also <a href="https://www.reddit.com/r/ReShade">r/ReShade</a>.</p>
+
+		<h2 id="credits">Credits</h2>
+		<p>SweetFX runs on ReShade by crosire. It also uses other people’s work:</p>
+		<ul class="credits">
+			<li>SMAA by Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando Navarro and Diego Gutierrez (<a href="http://www.iryoku.com/smaa/">iryoku.com/smaa</a>)</li>
+			<li>FXAA by Timothy Lottes</li>
+			<li>AMD FidelityFX Contrast Adaptive Sharpening by AMD (<a href="https://gpuopen.com/fidelityfx-cas/">gpuopen.com</a>)</li>
+			<li>HDR, Tonemap, Technicolor, Sepia and Vignette started out in FXAATool by Violator, [some dude], fpedace, BeetleatWar1977 and [DKT70]. I have changed all of them since, some a lot.</li>
+			<li>DPX by Loadus</li>
+			<li>Border by Oomek, rewritten, optimized and improved by me</li>
+			<li>AdvancedCRT by cgwg, Themaister and DOLLS, ported to SweetFX by Boulotaur2024</li>
+			<li>LiftGammaGain by 3an and me</li>
+			<li>Cartoon by me, based on the Auto Toon shader from the <a href="https://dolphin-emu.org/">Dolphin emulator</a></li>
+			<li>Technicolor2 by Prod80, optimized by me</li>
+			<li>Nostalgia’s extra palettes by microdee; Layer’s moving and scaling by seri14 and Marot Satil</li>
+		</ul>
+		<p>The rest is mine: SweetFX itself, LumaSharpen, Curves, Levels, Vibrance, Monochrome, Splitscreen, Compare, ASCII, Nostalgia, Layer, ColorMatrix, FilmGrain and Chromatic Aberration.</p>
+	</div>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>© 2026 Christian “CeeJay” Jensen</span>
+		<a href="https://github.com/CeeJayDK">github.com/CeeJayDK</a>
+	</div>
+</footer>
+</body>
+</html>
